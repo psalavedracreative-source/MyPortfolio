@@ -138,7 +138,7 @@ Add an intent to `content/assistant-faq.json`:
 
 ### Testimonials
 
-Edit `testimonials` in `content/site.json`. Each has the `quote` (word for word), an optional `highlight` (a phrase copied exactly from the quote, shown in lime), optional `name` and `brand`, a `source` label such as "Endorsed by client", `platform` and `url` (adds a "View on Upwork"-style link that opens the review on the freelancing platform in a new tab; with no `platform` it reads "View original review"), `featured: true` for the one shown large at the top, and `show: false` to keep one off the site without deleting it.
+Edit `testimonials` in `content/site.json`. Each has the `quote` (word for word), an optional `highlight` (a phrase copied exactly from the quote, shown in blue), optional `name` and `brand`, a `source` label such as "Endorsed by client", `platform` and `url` (adds a "View on Upwork"-style link that opens the review on the freelancing platform in a new tab; with no `platform` it reads "View original review"), `featured: true` for the one shown large at the top, and `show: false` to keep one off the site without deleting it.
 
 ### Brand (colors, fonts, look)
 
