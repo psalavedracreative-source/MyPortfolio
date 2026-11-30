@@ -28,7 +28,7 @@ const included = ['Content plan', 'Design & editing', 'Captions', 'Posting'];
         </div>
         <h3 class="h3">{s.title}</h3>
         <p>{s.text}</p>
-        <a class="svc-cta" href={dmUrl} target="_blank" rel="noopener" aria-label={`Ask about ${s.title} on Instagram`}>Ask about this <Icon name="arrow" size={16} /></a>
+        <a class="svc-cta" href={dmUrl} target="_blank" rel="noopener" >Ask about this<span class="sr-only">: {s.title} (Instagram DM)</span> <Icon name="arrow" size={16} /></a>
       </li>
     ))}
   </ul>
@@ -55,7 +55,7 @@ const included = ['Content plan', 'Design & editing', 'Captions', 'Posting'];
   .svc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
   .svc-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); transition: background .25s, color .25s; }
   .svc:hover .svc-ico { background: var(--accent); color: #fff; }
-  .svc-num { font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: var(--line-2); transition: color .25s; }
+  .svc-num { font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: #8a91a1; transition: color .25s; }
   .svc:hover .svc-num { color: var(--accent); }
   .svc p { color: var(--muted); flex: 1; }
   .svc-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--ink); }
