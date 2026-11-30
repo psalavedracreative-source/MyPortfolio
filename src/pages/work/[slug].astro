@@ -37,7 +37,7 @@ const approach = c.approach.filter((a) => keep(a));
   <article class="container cs-page">
     <a class="back" href="/work"><Icon name="arrow-left" size={18} />All work</a>
 
-    <header class="cs-hero">
+    <header class="cs-hero" data-hero>
       <div class="cs-id">
         {logo && <span class="cs-logo"><Image src={logo} alt="" height={112} format="webp" /></span>}
         <p class="kicker">Case study · {c.platform} · {c.niche}</p>
@@ -168,7 +168,7 @@ const approach = c.approach.filter((a) => keep(a));
   .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); margin-top: 28px; }
   .ba figure { position: relative; }
   .ba figcaption { position: absolute; top: 12px; left: 12px; z-index: 2; }
-  .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(14, 15, 19, .8); color: var(--text); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(11, 11, 12, .82); color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .tag.on { background: var(--accent); color: var(--accent-ink); }
   .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
 

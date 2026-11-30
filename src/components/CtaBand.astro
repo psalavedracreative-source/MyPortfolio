@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { site, bookingUrl, dmUrl } from '../lib/content';
-interface Props { title: string; accent?: string; after?: string; text?: string; dm?: boolean }
-const { title, accent, after = '', text = 'Book a free call. I reply within 24 hours.', dm = false } = Astro.props;
+import { site, bookingUrl, dmUrl, email } from '../lib/content';
+interface Props { title: string; accent?: string; after?: string; text?: string; dm?: boolean; emailPrompt?: string }
+const { title, accent, after = '', text = 'Book a free call. I reply within 24 hours.', dm = false, emailPrompt } = Astro.props;
 // With `dm`, DM "AUDIT" leads (the brand's main offer) and the call is the second option.
 const primary = dm ? { href: dmUrl, label: site.cta_dm.label } : { href: bookingUrl, label: site.cta_primary.label };
 const secondary = dm ? { href: bookingUrl, label: site.cta_primary.label } : null;
@@ -16,6 +16,7 @@ const secondary = dm ? { href: bookingUrl, label: site.cta_primary.label } : nul
     <div class="cta-actions">
       <a class="btn btn-light btn-lg" href={primary.href} target="_blank" rel="noopener">{primary.label}<Icon name="arrow" /></a>
       {secondary && <a class="btn btn-ghost-light btn-lg" href={secondary.href} target="_blank" rel="noopener">{secondary.label}</a>}
+      {emailPrompt && email && <p class="mail">{emailPrompt} <a href={`mailto:${email}`}>{email}</a></p>}
     </div>
   </div>
 </section>
@@ -32,6 +33,8 @@ const secondary = dm ? { href: bookingUrl, label: site.cta_primary.label } : nul
   .cta-title .accent { color: #7ea6ff; }
   .cta-band p { margin-top: 10px; color: #c6cbd6; font-size: 1.0625rem; }
   .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .mail { width: 100%; margin-top: 4px !important; font-size: .9375rem !important; }
+  .mail a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .btn-light { background: #fff; color: var(--ink); }
   .btn-light:hover { background: #e9ecf3; transform: translateY(-1px); }
   .btn-ghost-light { border-color: rgba(255, 255, 255, .35); color: #fff; background: transparent; }

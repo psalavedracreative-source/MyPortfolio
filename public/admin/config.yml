@@ -239,6 +239,57 @@ collections:
   - name: results
     label: Case studies & pricing
     files:
+      - name: home
+        label: Home page sections
+        file: content/home.json
+        format: json
+        fields:
+          - { name: _note, label: Note, widget: hidden }
+          - { name: hero_reassurance, label: "Hero reassurance line", widget: string }
+          - name: how
+            label: How it works
+            widget: object
+            fields:
+              - { name: kicker, label: Small label, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: accent, label: Title (blue part), widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: steps
+                label: Steps
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+              - { name: marquee, label: "Moving strip (things you make and manage)", widget: list, field: { name: item, label: Item, widget: string } }
+          - name: benefits
+            label: Why work with me
+            widget: object
+            fields:
+              - { name: kicker, label: Small label, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: accent, label: Title (blue part), widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: items
+                label: Benefits (the first one is shown dark)
+                widget: list
+                fields:
+                  - { name: icon, label: Icon, widget: select, options: [chat, calendar, check, award, strategy, smm, video, graphics, aigc, ads, mail] }
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: pricing_reassurance
+            label: Cards under the packages
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: final
+            label: Final call to action
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: accent, label: Title (blue part), widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: email_prompt, label: "Email line (shown once your email is set)", widget: string }
       - name: case_studies
         label: Case studies
         file: content/case-studies.json
@@ -305,7 +356,6 @@ collections:
           - { name: title, label: Title, widget: string }
           - { name: accent, label: Title (lime part), widget: string }
           - { name: intro, label: Intro, widget: text }
-          - { name: note, label: Note under the packages, widget: string }
           - name: packages
             label: Packages
             label_singular: Package

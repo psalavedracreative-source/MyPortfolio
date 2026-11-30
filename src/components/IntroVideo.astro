@@ -43,7 +43,7 @@ const show = v && (video || keep(v.video));
   .draft { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background-size: cover; background-position: 50% 25%; }
   .draft::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 19, .25), rgba(14, 15, 19, .8)); }
   .play { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; padding-left: 4px; }
-  .draft-note { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 16px; text-align: center; font-weight: 700; color: var(--text); }
+  .draft-note { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 16px; text-align: center; font-weight: 700; color: #fff; }
   .draft-note span { font-size: .75rem; font-weight: 500; color: var(--text-2, var(--muted)); word-break: break-all; }
   @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } .frame { max-width: 320px; } }
 </style>

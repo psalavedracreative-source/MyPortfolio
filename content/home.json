@@ -1,0 +1,40 @@
+{
+  "_note": "Home page sections (landing-page structure). Keep claims true: only promise what you actually offer.",
+  "hero_reassurance": "Pay 50% to start, the rest only when you're happy.",
+  "how": {
+    "kicker": "How it works",
+    "title": "Growth, without",
+    "accent": "the guesswork.",
+    "intro": "Three steps from \"why isn't this working?\" to content that brings in clients.",
+    "steps": [
+      { "title": "DM \"AUDIT\"", "text": "Get a free 2-minute audit of your content, with the first fixes to make. No call needed." },
+      { "title": "Pick your package", "text": "We agree on goals and scope on a free call. You pay 50% to start." },
+      { "title": "Grow", "text": "I plan, create and post. Unlimited revisions, and you pay the other 50% once you're happy." }
+    ],
+    "marquee": ["Instagram", "Facebook", "TikTok", "YouTube Shorts", "Reels", "Carousels", "Stories", "Captions", "Content calendars", "Graphics", "Ad creative", "UGC / AIGC", "Meta ads", "Community management", "Landing pages"]
+  },
+  "benefits": {
+    "kicker": "Why work with me",
+    "title": "Agency results,",
+    "accent": "without the agency.",
+    "intro": "Everything you'd hire a team for, without the retainers, account managers and hand-offs.",
+    "items": [
+      { "icon": "chat", "title": "One point of contact", "text": "You work directly with the person making your content. No account managers, no hand-offs." },
+      { "icon": "calendar", "title": "Replies within 24 hours", "text": "Usually faster. You're never left waiting to hear what's happening with your page." },
+      { "icon": "check", "title": "Unlimited revisions", "text": "We keep refining until it's right. You approve everything before it goes out." },
+      { "icon": "award", "title": "Pay half now, half later", "text": "50% to start, 50% only once you're happy with the work." },
+      { "icon": "strategy", "title": "Built to convert", "text": "Every post has a job: get seen, get saved or get a DM. Not just likes." },
+      { "icon": "smm", "title": "Everything in one place", "text": "Strategy, short-form video, graphics, captions, posting and Meta ads from one person." }
+    ]
+  },
+  "pricing_reassurance": [
+    { "title": "Pay half to start", "text": "50% to begin. The other 50% only once you're happy with the work." },
+    { "title": "Unlimited revisions", "text": "Not quite right? I'll keep refining it until it is, at no extra cost." }
+  ],
+  "final": {
+    "title": "See if we're",
+    "accent": "a good fit.",
+    "text": "Start with a free 2-minute content audit. If it makes sense, we'll talk packages. If not, you keep the fixes.",
+    "email_prompt": "Prefer to email?"
+  }
+}

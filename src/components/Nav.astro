@@ -1,13 +1,13 @@
 ---
-import { site, dmUrl } from '../lib/content';
+import { site, dmUrl, pricingVisible } from '../lib/content';
 interface Props { page: 'home' | 'work' | 'about' }
 const { page } = Astro.props;
 const links = [
-  { href: '/', label: 'Home', id: 'home' },
   { href: '/#services', label: 'Services', id: 'services' },
   { href: '/work', label: 'Work', id: 'work' },
+  { href: '/#pricing', label: 'Pricing', id: 'pricing' },
   { href: '/about', label: 'About', id: 'about' },
-];
+].filter((l) => l.id !== 'pricing' || pricingVisible);
 ---
 <header class="nav" data-nav>
   <div class="container nav-inner">

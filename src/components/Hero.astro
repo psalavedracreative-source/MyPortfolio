@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { site, about, services, bookingUrl, dmUrl, imageFor } from '../lib/content';
+import { site, about, services, home, dmUrl, imageFor, pricingVisible } from '../lib/content';
 
 type Proof = { before: string; after: string; unit: string; period: string };
 const s = site as typeof site & { hero_kicker?: string; hero_proof?: Proof; hero_offer?: string };
@@ -11,7 +11,7 @@ const line2 = rest.join(' ');
 const photo = imageFor(about.hero_photo);
 const proof = s.hero_proof;
 ---
-<section class="hero container" aria-labelledby="hero-title">
+<section class="hero container" aria-labelledby="hero-title" data-hero>
   <div class="hero-copy">
     {s.hero_kicker && <p class="kicker">{s.hero_kicker}</p>}
     <h1 class="h1 hero-title" id="hero-title">
@@ -29,8 +29,9 @@ const proof = s.hero_proof;
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary btn-lg" href={dmUrl} target="_blank" rel="noopener">{site.cta_dm.label}<Icon name="arrow" /></a>
-      <a class="btn btn-outline btn-lg" href={bookingUrl} target="_blank" rel="noopener">{site.cta_primary.label}</a>
+      <a class="btn btn-outline btn-lg" href={pricingVisible ? '#pricing' : '#services'}>{pricingVisible ? 'See packages' : 'See services'}</a>
     </div>
+    <p class="reassure"><Icon name="check" size={18} />{home.hero_reassurance}</p>
     <ul class="promises" aria-label="My promises">
       {site.promises.map((p) => <li><Icon name="check" size={18} />{p}</li>)}
     </ul>
@@ -75,7 +76,9 @@ const proof = s.hero_proof;
   .offer-text { font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--text-2); }
   .offer-arrow { width: 70px; height: 30px; transform: rotate(14deg) translateY(10px); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-  .promises { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
+  .reassure { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--ink); }
+  .reassure :global(svg) { color: #1a9d55; }
+  .promises { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 14px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
   .promises li { display: inline-flex; align-items: center; gap: 8px; }
   .promises :global(svg) { color: var(--accent); }
 

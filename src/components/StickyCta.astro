@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { site, dmUrl } from '../lib/content';
+---
+<!-- Phones: once the hero has scrolled away, keep the main offer one tap away. -->
+<div class="sticky-cta" data-sticky-cta hidden>
+  <a class="btn btn-primary" href={dmUrl} target="_blank" rel="noopener">{site.cta_dm.label} for a free audit<Icon name="arrow" /></a>
+</div>
+
+<style>
+  .sticky-cta { display: none; }
+  @media (max-width: 760px) {
+    .sticky-cta { position: fixed; left: 12px; right: 84px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: block; transform: translateY(140%); transition: transform .35s var(--ease); }
+    .sticky-cta[data-on] { transform: none; }
+    .sticky-cta[hidden] { display: none; }
+    .sticky-cta .btn { width: 100%; min-height: 54px; box-shadow: 0 16px 34px -14px rgba(11, 11, 12, .7); }
+    :global(body.chat-open) .sticky-cta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const end = document.querySelector<HTMLElement>('.cta-band');
+  if (bar && hero) {
+    bar.hidden = false;
+    let pastHero = false;
+    let atEnd = false;
+    const update = () => bar.toggleAttribute('data-on', pastHero && !atEnd);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    // hide it where the page's own final call to action is on screen
+    if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; update(); }).observe(end);
+  }
+</script>

@@ -11,6 +11,7 @@ import aboutJson from '../../content/about.json';
 import faqJson from '../../content/assistant-faq.json';
 import caseStudiesJson from '../../content/case-studies.json';
 import pricingJson from '../../content/pricing.json';
+import homeJson from '../../content/home.json';
 import brandJson from '../../brand/brand.json';
 
 export const site = siteJson;
@@ -20,6 +21,7 @@ export const about = aboutJson;
 export const faq = faqJson;
 export const brand = brandJson;
 export const pricing = pricingJson;
+export const home = homeJson;
 export const caseStudiesPage = { title: caseStudiesJson.title, intro: caseStudiesJson.intro };
 
 export type WorkItem = {
@@ -127,3 +129,6 @@ export const faqItems = (faqJson.intents as Intent[])
   .sort((a, b) => (a.faq_order ?? 99) - (b.faq_order ?? 99))
   .map((i) => ({ id: i.id, q: i.faq!, a: tidy(i.answer) }))
   .filter((i) => i.a);
+
+/** True when the Home pricing section is on the page (it hides itself while prices are still placeholders and drafts are off). */
+export const pricingVisible = pricing.packages.some((p) => keep([p.name, p.price]));

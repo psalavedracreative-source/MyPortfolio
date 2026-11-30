@@ -150,9 +150,22 @@ The look follows the "Better Strategy. Predictable Growth." brand guidelines:
 - **Main call to action**: DM "AUDIT" for a free 2-min content audit (`cta_dm` in `content/site.json`); "Book a free call" is the second option.
 - **Hero** (`content/site.json`): `tagline` (the sentence after the first full stop turns blue), `hero_kicker`, `hero_proof` (85K → 195K followers in 90 days), `hero_offer`, and the headshot in `content/about.json` → `hero_photo`.
 
-### Home page flow
+### Home page flow (landing-page structure)
 
-Home is built to convert, with no intro section: hero (headline, the six services as tags, the free-audit offer, DM "AUDIT") → brand logos → **Services** (six cards, each with an "Ask about this" link, plus what every package includes) → live reactions and results → testimonials → how it works → packages → free audit form → FAQ → final call to action. The services come from `content/services.json`. The intro video component (`intro_video` in `content/site.json`) is no longer on Home; it can be placed on another page later.
+Home is built like a high-converting one-person service page (modelled on Designjoy's approach): one clear offer, risk reversal up front, two ways in (DM "AUDIT" or see packages), proof throughout, public pricing with reassurance, and objection-handling before the final call to action. No intro section.
+
+1. **Hero:** headline, the six services as tags, "Get a free 2-min content audit.", **DM "AUDIT"** + "See packages", and the risk reversal ("Pay 50% to start, the rest only when you're happy.").
+2. **Brand logos.**
+3. **How it works:** 3 steps (DM "AUDIT" → pick your package → grow) and a moving strip of everything you make and manage.
+4. **Services:** six cards with "Ask about this" links, plus what every package includes.
+5. **Why work with me:** six benefits vs. an agency (one point of contact, 24-hour replies, unlimited revisions, 50/50 payment…).
+6. **Live reactions and results**, then **testimonials**.
+7. **Packages**, with two reassurance cards under them.
+8. **Free audit form**, **FAQ**, and the final "See if we're a good fit" section (with "Prefer to email?" once your email is set).
+
+On phones, a "DM "AUDIT" for a free audit" button sticks to the bottom of the screen after the first screen (every page), and hides at the page's own final call to action.
+
+The words for these sections live in `content/home.json` (also editable in `/admin` → Case studies & pricing → Home page sections); the services in `content/services.json`.
 
 ### SEO
 
