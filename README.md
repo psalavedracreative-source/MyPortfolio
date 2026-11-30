@@ -150,6 +150,10 @@ The look follows the "Better Strategy. Predictable Growth." brand guidelines:
 - **Main call to action**: DM "AUDIT" for a free 2-min content audit (`cta_dm` in `content/site.json`); "Book a free call" is the second option.
 - **Hero** (`content/site.json`): `tagline` (the sentence after the first full stop turns blue), `hero_kicker`, `hero_proof` (85K → 195K followers in 90 days), `hero_offer`, and the headshot in `content/about.json` → `hero_photo`.
 
+### Home page flow
+
+Home is built to convert, with no intro section: hero (headline, the six services as tags, the free-audit offer, DM "AUDIT") → brand logos → **Services** (six cards, each with an "Ask about this" link, plus what every package includes) → live reactions and results → testimonials → how it works → packages → free audit form → FAQ → final call to action. The services come from `content/services.json`. The intro video component (`intro_video` in `content/site.json`) is no longer on Home; it can be placed on another page later.
+
 ### SEO
 
 - Each page's search title and description live in `content/site.json` → `seo` (keep titles under ~60 characters and descriptions under ~160).

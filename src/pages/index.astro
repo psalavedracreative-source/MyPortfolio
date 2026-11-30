@@ -7,7 +7,6 @@ import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
 import Testimonial from '../components/Testimonial.astro';
 import CtaBand from '../components/CtaBand.astro';
-import IntroVideo from '../components/IntroVideo.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import AuditForm from '../components/AuditForm.astro';
@@ -25,12 +24,11 @@ const schema = faqSchema.length ? [{ '@type': 'FAQPage', mainEntity: faqSchema.m
 >
   <Hero />
   <ClientLogos />
-  <IntroVideo />
-  <ProofSection />
   <Services />
-  <Pricing />
-  <Process />
+  <ProofSection />
   <Testimonial />
+  <Process />
+  <Pricing />
   <AuditForm />
   <Faq />
   <CtaBand title="Ready for" accent="predictable growth?" text={`DM "AUDIT" for a free 2-min content audit, or book a free call. I reply within 24 hours.`} dm />

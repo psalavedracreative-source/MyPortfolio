@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { site, about, bookingUrl, dmUrl, imageFor } from '../lib/content';
+import { site, about, services, bookingUrl, dmUrl, imageFor } from '../lib/content';
 
 type Proof = { before: string; after: string; unit: string; period: string };
 const s = site as typeof site & { hero_kicker?: string; hero_proof?: Proof; hero_offer?: string };
@@ -19,12 +19,9 @@ const proof = s.hero_proof;
     </h1>
     <p class="lead hero-sub">{s.subline}</p>
 
-    {proof && (
-      <p class="proof-line">
-        <strong>{proof.before}</strong><span class="arr" aria-hidden="true"><Icon name="arrow" size={20} /></span><span class="sr-only">to</span><strong>{proof.after}</strong>
-        <span>{proof.unit} {proof.period}.</span>
-      </p>
-    )}
+    <ul class="svc-tags" aria-label="Services">
+      {services.map((x) => <li><a href="#services">{x.title}</a></li>)}
+    </ul>
 
     <div class="offer">
       {s.hero_offer && <p class="offer-text">{s.hero_offer}</p>}
@@ -70,12 +67,11 @@ const proof = s.hero_proof;
   .hero-title .accent { display: inline-block; margin-top: .06em; }
   .hero-sub { margin-top: 22px; }
 
-  .proof-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 26px; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink); }
-  .proof-line strong { font-weight: 700; font-size: 1.15em; }
-  .proof-line .arr { display: inline-grid; color: var(--ink); }
-  .proof-line span:last-child { color: var(--text-2); }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .svc-tags a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .75); border: 1px solid var(--line); font-family: var(--font-display); font-size: .875rem; font-weight: 500; color: var(--text); transition: border-color .2s, color .2s, background .2s; }
+  .svc-tags a:hover { border-color: var(--accent); color: var(--accent-strong); background: #fff; }
 
-  .offer { position: relative; display: flex; align-items: flex-end; gap: 14px; margin-top: 10px; }
+  .offer { position: relative; display: flex; align-items: flex-end; gap: 14px; margin-top: 26px; }
   .offer-text { font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--text-2); }
   .offer-arrow { width: 70px; height: 30px; transform: rotate(14deg) translateY(10px); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
@@ -98,7 +94,10 @@ const proof = s.hero_proof;
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; }
-    .hero-media { order: -1; width: min(78%, 340px); margin-top: 24px; }
+    .hero-media { width: min(80%, 340px); margin-top: 36px; }
+    .hero { padding-top: 32px; }
+    .svc-tags { gap: 6px; }
+    .svc-tags a { min-height: 32px; padding: 4px 12px; font-size: .8125rem; }
     .stat-card { left: -14px; top: 18px; bottom: auto; padding: 10px 14px; }
     .stat-nums { font-size: 1.25rem; }
     .id-card { right: -12px; top: auto; bottom: -18px; }

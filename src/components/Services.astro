@@ -1,31 +1,81 @@
 ---
 import Icon from './Icon.astro';
-import { services } from '../lib/content';
+import { services, site, dmUrl } from '../lib/content';
 const known = ['smm', 'strategy', 'video', 'graphics', 'aigc', 'ads'] as const;
 const iconFor = (id: string) => ((known as readonly string[]).includes(id) ? id : 'strategy') as (typeof known)[number];
+// What comes with every package (same wording as the assistant's "included" answer).
+const included = ['Content plan', 'Design & editing', 'Captions', 'Posting'];
 ---
-<section class="container section" id="services" aria-labelledby="services-title">
-  <div class="section-head">
-    <p class="kicker">Services</p>
-    <h2 class="h2" id="services-title">Everything your brand needs to <span class="accent">grow.</span></h2>
+<section class="container section services" id="services" aria-labelledby="services-title">
+  <div class="svc-head">
+    <div class="section-head">
+      <p class="kicker">Services</p>
+      <h2 class="h2" id="services-title">What I can do for <span class="accent">your brand.</span></h2>
+      <p class="lead">Pick one service, or hand me your whole social media. Every service is built around one goal: turning followers into clients.</p>
+    </div>
+    <a class="unsure" href={dmUrl} target="_blank" rel="noopener">
+      <span class="unsure-q">Not sure where to start?</span>
+      <span class="unsure-a">{site.cta_dm.label} for a free audit <Icon name="arrow" size={18} /></span>
+    </a>
   </div>
+
   <ul class="svc-grid">
-    {services.map((s) => (
+    {services.map((s, i) => (
       <li class="card svc">
-        <span class="svc-ico"><Icon name={iconFor(s.id)} size={22} /></span>
+        <div class="svc-top">
+          <span class="svc-ico"><Icon name={iconFor(s.id)} size={24} /></span>
+          <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        </div>
         <h3 class="h3">{s.title}</h3>
         <p>{s.text}</p>
+        <a class="svc-cta" href={dmUrl} target="_blank" rel="noopener" aria-label={`Ask about ${s.title} on Instagram`}>Ask about this <Icon name="arrow" size={16} /></a>
       </li>
     ))}
   </ul>
+
+  <div class="included">
+    <p class="included-k">Every package includes</p>
+    <ul>
+      {included.map((x) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>{x}</li>)}
+    </ul>
+  </div>
 </section>
 
 <style>
+  .svc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: clamp(28px, 4vw, 44px); }
+  .svc-head .section-head { margin-bottom: 0; max-width: 40rem; }
+  .unsure { display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; border-radius: 20px; background: var(--ink); color: #fff; box-shadow: var(--shadow-lg); transition: transform .25s var(--ease); }
+  .unsure:hover { transform: translateY(-2px); }
+  .unsure-q { color: #c6cbd6; font-size: .875rem; }
+  .unsure-a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; }
+
   .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .svc { padding: clamp(24px, 3vw, 32px); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; transition: border-color .25s, transform .3s var(--ease); }
-  .svc:hover { border-color: var(--line-2); transform: translateY(-3px); }
-  .svc-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); margin-bottom: 10px; }
-  .svc p { color: var(--muted); }
+  .svc { position: relative; padding: clamp(24px, 3vw, 30px); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; transition: border-color .25s, transform .3s var(--ease), box-shadow .3s; }
+  .svc:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .svc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .svc-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); transition: background .25s, color .25s; }
+  .svc:hover .svc-ico { background: var(--accent); color: #fff; }
+  .svc-num { font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: var(--line-2); transition: color .25s; }
+  .svc:hover .svc-num { color: var(--accent); }
+  .svc p { color: var(--muted); flex: 1; }
+  .svc-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--ink); }
+  .svc-cta :global(svg) { transition: transform .2s; }
+  .svc-cta:hover { color: var(--accent-strong); }
+  .svc-cta:hover :global(svg) { transform: translateX(3px); }
+  /* the whole card is clickable, through its link */
+  .svc-cta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+  .included { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 24px; padding: 18px 22px; border-radius: 999px; background: rgba(255, 255, 255, .6); border: var(--border); }
+  .included-k { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+  .included ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+  .included li { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
+  .tick { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+
   @media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .included { border-radius: 24px; justify-content: flex-start; }
+    .included ul { justify-content: flex-start; }
+    .unsure { width: 100%; }
+  }
 </style>

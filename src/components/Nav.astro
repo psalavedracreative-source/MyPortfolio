@@ -4,6 +4,7 @@ interface Props { page: 'home' | 'work' | 'about' }
 const { page } = Astro.props;
 const links = [
   { href: '/', label: 'Home', id: 'home' },
+  { href: '/#services', label: 'Services', id: 'services' },
   { href: '/work', label: 'Work', id: 'work' },
   { href: '/about', label: 'About', id: 'about' },
 ];
