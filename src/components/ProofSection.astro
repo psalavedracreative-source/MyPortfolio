@@ -34,9 +34,9 @@ const coverAttrs: Record<string, string> = cards.length ? { type: 'button', 'dat
 // Card looks cycle through the prototype's five styles.
 const looks = [
   { bg: 'var(--accent)', fg: 'var(--accent-ink)', bd: 'var(--accent)', tag: 'rgba(14,15,19,.12)' },
-  { bg: 'var(--text)', fg: 'var(--accent-ink)', bd: 'var(--text)', tag: 'rgba(14,15,19,.08)' },
-  { bg: 'var(--surface)', fg: 'var(--text)', bd: 'var(--accent)', tag: 'rgba(200,245,74,.14)' },
-  { bg: '#23262f', fg: 'var(--text)', bd: 'var(--line-2)', tag: 'rgba(255,255,255,.08)' },
+  { bg: 'var(--text)', fg: '#fff', bd: 'var(--text)', tag: 'rgba(255,255,255,.14)' },
+  { bg: 'var(--surface)', fg: 'var(--text)', bd: 'var(--accent)', tag: 'var(--accent-soft)' },
+  { bg: 'var(--ink)', fg: '#fff', bd: 'var(--ink)', tag: 'rgba(255,255,255,.12)' },
   { bg: 'var(--accent)', fg: 'var(--accent-ink)', bd: 'var(--accent)', tag: 'rgba(14,15,19,.12)' },
 ];
 
@@ -84,7 +84,7 @@ const comments = reactions.map((c, i) => ({
   <div class="container">
     <div class="section-head center">
       <p class="kicker">The proof</p>
-      <h2 class="h2" id="proof-title">Don't take my word <span class="lime">for it.</span></h2>
+      <h2 class="h2" id="proof-title">Don't take my word <span class="accent">for it.</span></h2>
       <p class="lead">Real reactions. Real numbers.</p>
     </div>
 
@@ -99,8 +99,8 @@ const comments = reactions.map((c, i) => ({
               <svg viewBox="0 0 24 24"><path d={b.d} /></svg>
             </span>
           ))}
-          {comments.slice(0, SLOTS).map((c) => (
-            <span class="cmt" style={`left:${c.left};--dur:${c.dur}s;--delay:${c.delay}s`}>
+          {comments.slice(0, SLOTS).map((c, i) => (
+            <span class="cmt" data-i={i} style={`left:${c.left};--dur:${c.dur}s;--delay:${c.delay}s`}>
               {c.photo
                 ? <Image src={c.photo} alt="" width={64} height={64} format="webp" class="cmt-photo" />
                 : <span class="cmt-av" style={`background:${c.bg}`}>{c.ini}</span>}
@@ -121,7 +121,7 @@ const comments = reactions.map((c, i) => ({
           )}
         </span>
         <span class="cover-body">
-          <span class="cover-title">Content people<br />can't <span class="lime">scroll past.</span></span>
+          <span class="cover-title">Content people<br />can't <span class="accent">scroll past.</span></span>
           <span class="btn btn-primary btn-lg see-btn">See the work<Icon name="arrow" /></span>
         </span>
       </Cover>
@@ -166,7 +166,7 @@ const comments = reactions.map((c, i) => ({
       <div class="captions" aria-live="polite">
         {cards.map((c) => (
           <div class="cap" data-cap={c.i} aria-hidden="true">
-            <p class="cap-stat"><span class="lime">{c.stat}</span> <span class="cap-unit">{c.unit}</span></p>
+            <p class="cap-stat"><span class="accent">{c.stat}</span> <span class="cap-unit">{c.unit}</span></p>
             <p class="cap-line">{c.line}</p>
             {c.href && <a class="cap-link" href={c.href}>Read the case study<Icon name="arrow" size={18} /></a>}
           </div>
@@ -205,6 +205,8 @@ const comments = reactions.map((c, i) => ({
   }
   .cmt :global(.cmt-photo) { flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
   .cmt-av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #0e0f13; font-size: .875rem; font-weight: 800; }
+  /* phones: fewer bubbles at once so the headline stays readable (all comments still rotate through) */
+  @media (max-width: 600px) { .cmt[data-i='4'], .cmt[data-i='5'], .cmt[data-i='6'] { display: none; } }
   [data-proof][data-offscreen] .bub, [data-proof][data-offscreen] .cmt { animation-play-state: paused; }
   @keyframes rise {
     0% { transform: translate(0, 0) scale(.5); opacity: 0 }
@@ -219,21 +221,24 @@ const comments = reactions.map((c, i) => ({
   .cover-wrap { max-width: 1000px; margin: 0 auto; }
   .cover {
     position: relative; display: block; width: 100%; height: clamp(420px, 56vw, 540px);
-    border: var(--border); border-radius: 32px; background: var(--surface); color: var(--text);
-    text-align: left; padding: 0; overflow: hidden; cursor: pointer;
-    transition: border-color .3s;
+    border: 0; border-radius: 32px; color: #fff;
+    background: radial-gradient(90% 120% at 50% 0%, #1d2c52 0%, transparent 60%), radial-gradient(70% 90% at 100% 100%, #14213f 0%, transparent 60%), var(--ink);
+    text-align: left; padding: 0; overflow: hidden; cursor: pointer; box-shadow: var(--shadow-lg);
+    transition: transform .3s var(--ease), box-shadow .3s;
   }
-  .cover:hover { border-color: var(--line-2); }
+  .cover:hover { transform: translateY(-2px); }
+  .cover .accent { color: #7ea6ff; }
   .live-badge, .tap-badge {
     position: absolute; top: 20px; z-index: 3; display: inline-flex; align-items: center; gap: 10px;
-    background: var(--bg); border-radius: 999px; padding: 9px 15px; font-size: .8125rem; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255, 255, 255, .1); color: #fff; backdrop-filter: blur(6px); border-radius: 999px; padding: 9px 15px; font-family: var(--font-display); font-size: .8125rem; font-weight: 600; letter-spacing: .04em;
   }
   .live-badge { left: 20px; }
-  .tap-badge { right: 20px; color: var(--muted); font-weight: 600; }
+  .tap-badge { right: 20px; color: #c6cbd6; font-weight: 500; }
   .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35 } }
   .cover-body { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 0 24px; pointer-events: none; }
-  .cover-title { font-size: clamp(2.125rem, 5vw, 3.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; text-shadow: 0 4px 24px rgba(14, 15, 19, .85); }
+  .cover-title { font-family: var(--font-display); font-size: clamp(2.125rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; text-shadow: 0 4px 24px rgba(11, 11, 12, .85); }
+  .see-btn { background: #fff; color: var(--ink); }
   .cover:hover .see-btn :global(svg) { transform: translateX(4px); }
 
   /* ---------- flow ---------- */
@@ -249,18 +254,18 @@ const comments = reactions.map((c, i) => ({
     transform: var(--t); z-index: var(--z); opacity: var(--o);
     transition: transform .65s var(--ease), opacity .45s ease;
     -webkit-box-reflect: below 8px linear-gradient(transparent 72%, rgba(255, 255, 255, .16));
-    box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+    box-shadow: 0 30px 60px -20px rgba(16, 24, 40, .45);
   }
   .fcard[data-hidden] { pointer-events: none; }
   .fcard-img, .fcard-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .fcard.has-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,15,19,.85), transparent 55%); }
-  .fcard.has-img { --cfg: var(--text); }
+  .fcard.has-img { --cfg: #fff; }
   .fcard-inner { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--u) * 24); }
   .fcard-tag { align-self: flex-start; background: var(--ctag); border-radius: 999px; padding: 7px 13px; font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .fcard.has-img .fcard-tag { background: rgba(14,15,19,.7); }
   .fcard-num { font-size: calc(var(--u) * 120); font-weight: 900; line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--cfg); }
   .fcard-meta { display: flex; flex-direction: column; gap: 4px; }
-  .fcard-client { font-size: 1.25rem; font-weight: 800; }
+  .fcard-client { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
   .fcard-note { font-size: .8125rem; font-weight: 500; opacity: .7; }
   .fcard:focus-visible { outline-offset: 4px; }
   .flow-reactions { left: 50%; top: -20px; width: calc(var(--u) * 340); margin-left: calc(var(--u) * -170); height: calc(var(--u) * 400); z-index: 30; }
@@ -269,16 +274,16 @@ const comments = reactions.map((c, i) => ({
   .cap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
   .cap:not([data-on]) { visibility: hidden; }
   .cap[data-on] { opacity: 1; transform: none; }
-  .cap-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-weight: 700; text-decoration: none; }
+  .cap-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent-strong); font-weight: 700; text-decoration: none; }
   .cap-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .cap-stat { font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .cap-stat { font-family: var(--font-display); font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
   .cap-unit { font-size: .5em; letter-spacing: -0.02em; }
   .cap-line { font-size: clamp(1.125rem, 2.2vw, 1.5rem); color: var(--text-2); font-weight: 500; }
 
   .flow-nav { display: flex; align-items: center; gap: 24px; margin-top: 16px; }
   .nav-arrow { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 2px solid var(--accent); background: transparent; color: var(--accent); transition: background .2s, color .2s; }
   .nav-arrow.next { background: var(--accent); color: var(--accent-ink); }
-  .nav-arrow.prev:hover { background: rgba(200, 245, 74, .12); }
+  .nav-arrow.prev:hover { background: var(--accent-soft); }
   .nav-arrow.next:hover { background: var(--accent-hover); }
   .dots { display: flex; align-items: center; gap: 8px; }
   .dot { width: 12px; height: 12px; border-radius: 999px; border: 0; padding: 0; background: var(--line-2); cursor: pointer; transition: width .3s ease, background .3s ease; position: relative; }

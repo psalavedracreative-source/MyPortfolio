@@ -38,14 +38,14 @@ const data = { faq, bookingUrl, dmUrl, email, formEndpoint, owner: site.owner.sp
     position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 90;
     width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer;
     background: var(--accent); color: var(--accent-ink); display: grid; place-items: center;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 0 rgba(200, 245, 74, .5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 0 rgba(40, 100, 230, .5);
     transition: transform .25s var(--ease), background .2s;
     animation: nudge 2.4s ease-out 3s 2;
   }
   .launcher:hover { transform: scale(1.06); background: var(--accent-hover); }
   .launcher .l-close, .launcher[aria-expanded='true'] .l-chat { display: none; }
   .launcher[aria-expanded='true'] .l-close { display: block; }
-  @keyframes nudge { 0% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(200,245,74,.5) } 70% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 16px rgba(200,245,74,0) } 100% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(200,245,74,0) } }
+  @keyframes nudge { 0% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(40,100,230,.5) } 70% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 16px rgba(40,100,230,0) } 100% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(40,100,230,0) } }
 
   .panel {
     position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 76px); z-index: 95;
@@ -61,7 +61,7 @@ const data = { faq, bookingUrl, dmUrl, email, formEndpoint, owner: site.owner.sp
   .p-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; border-bottom: 2px solid var(--line); }
   .p-av { width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 1.125rem; flex: none; }
   .p-head h2 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
-  .p-status { display: flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--accent); }
+  .p-status { display: flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--accent-strong); }
   .p-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .p-close { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; }
   .p-close:hover { border-color: var(--line-2); }
@@ -82,13 +82,13 @@ const data = { faq, bookingUrl, dmUrl, email, formEndpoint, owner: site.owner.sp
   .p-log :global(.lead-form textarea) { min-height: 76px; resize: vertical; }
   .p-log :global(.lead-form input:focus), .p-log :global(.lead-form textarea:focus) { outline: none; border-color: var(--accent); }
   .p-log :global(.lead-form .btn) { margin-top: 4px; }
-  .p-log :global(.lead-ok) { color: var(--accent); font-weight: 700; }
-  .p-log :global(.lead-err) { color: #ff8a8a; font-size: .875rem; }
+  .p-log :global(.lead-ok) { color: var(--accent-strong); font-weight: 700; }
+  .p-log :global(.lead-err) { color: #c22b3c; font-size: .875rem; }
 
   .p-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px 12px; }
   .p-chips:empty { display: none; }
   .p-chips :global(button) { min-height: 38px; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--line-2); background: transparent; color: var(--text); font-size: .875rem; font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s; }
-  .p-chips :global(button:hover) { border-color: var(--accent); color: var(--accent); }
+  .p-chips :global(button:hover) { border-color: var(--accent); color: var(--accent-strong); }
 
   .p-form { display: flex; align-items: center; gap: 8px; margin: 0 14px 14px; padding: 6px 6px 6px 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--bg); }
   .p-form:focus-within { border-color: var(--accent); }

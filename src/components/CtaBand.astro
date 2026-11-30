@@ -3,20 +3,39 @@ import Icon from './Icon.astro';
 import { site, bookingUrl, dmUrl } from '../lib/content';
 interface Props { title: string; accent?: string; after?: string; text?: string; dm?: boolean }
 const { title, accent, after = '', text = 'Book a free call. I reply within 24 hours.', dm = false } = Astro.props;
+// With `dm`, DM "AUDIT" leads (the brand's main offer) and the call is the second option.
+const primary = dm ? { href: dmUrl, label: site.cta_dm.label } : { href: bookingUrl, label: site.cta_primary.label };
+const secondary = dm ? { href: bookingUrl, label: site.cta_primary.label } : null;
 ---
 <section class="container section">
-  <div class="card cta-band">
-    <div>
-      <h2 class="h2 cta-title">{title}{accent && <> <span class="lime">{accent}</span></>}{after}</h2>
+  <div class="cta-band">
+    <div class="cta-copy">
+      <h2 class="h2 cta-title">{title}{accent && <> <span class="accent">{accent}</span></>}{after}</h2>
       <p>{text}</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary btn-lg" href={bookingUrl} target="_blank" rel="noopener">{site.cta_primary.label}<Icon name="arrow" /></a>
-      {dm && <a class="btn btn-outline btn-lg" href={dmUrl} target="_blank" rel="noopener">{site.cta_dm.label}</a>}
+      <a class="btn btn-light btn-lg" href={primary.href} target="_blank" rel="noopener">{primary.label}<Icon name="arrow" /></a>
+      {secondary && <a class="btn btn-ghost-light btn-lg" href={secondary.href} target="_blank" rel="noopener">{secondary.label}</a>}
     </div>
   </div>
 </section>
 
 <style>
-  .cta-title { font-size: clamp(1.75rem, 3.6vw, 2.5rem); max-width: 20ch; }
+  .cta-band {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center;
+    padding: clamp(32px, 5vw, 56px); border-radius: var(--r-lg); overflow: hidden;
+    background: radial-gradient(120% 140% at 100% 0%, #1b2a4d 0%, transparent 55%), var(--ink); color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .cta-copy { max-width: 34rem; }
+  .cta-title { color: #fff; font-size: clamp(1.9rem, 3.8vw, 2.75rem); }
+  .cta-title .accent { color: #7ea6ff; }
+  .cta-band p { margin-top: 10px; color: #c6cbd6; font-size: 1.0625rem; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { background: #e9ecf3; transform: translateY(-1px); }
+  .btn-ghost-light { border-color: rgba(255, 255, 255, .35); color: #fff; background: transparent; }
+  .btn-ghost-light:hover { border-color: #fff; }
+  @media (max-width: 900px) { .cta-band { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .cta-actions .btn { flex: 1 1 100%; } }
 </style>

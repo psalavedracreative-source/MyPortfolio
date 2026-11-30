@@ -20,12 +20,12 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { border-top: 2px solid var(--line); margin-top: clamp(48px, 8vw, 96px); }
+  .footer { border-top: 1px solid var(--line-2); margin-top: clamp(48px, 8vw, 96px); background: rgba(255, 255, 255, .35); }
   .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-block: 32px calc(32px + env(safe-area-inset-bottom, 0px)); }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
-  .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+  .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
   .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .footer-links a, .footer-links .placeholder { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-weight: 600; font-size: .9375rem; transition: color .2s; }
-  .footer-links a:hover { color: var(--accent); }
+  .footer-links a:hover { color: var(--accent-strong); }
   .copy { width: 100%; color: var(--muted); font-size: .875rem; }
 </style>

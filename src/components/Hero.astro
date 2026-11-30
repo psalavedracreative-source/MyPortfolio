@@ -1,32 +1,111 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { site, bookingUrl } from '../lib/content';
-// Headline from site.json; "clients" is the highlighted word.
-const [before, after] = site.tagline.split(/clients/);
+import { site, about, bookingUrl, dmUrl, imageFor } from '../lib/content';
+
+type Proof = { before: string; after: string; unit: string; period: string };
+const s = site as typeof site & { hero_kicker?: string; hero_proof?: Proof; hero_offer?: string };
+// "Better strategy. Predictable growth." → the second sentence is the blue serif accent.
+const [line1, ...rest] = s.tagline.split(/(?<=\.)\s+/);
+const line2 = rest.join(' ');
+const photo = imageFor(about.hero_photo);
+const proof = s.hero_proof;
 ---
-<section class="hero container">
-  <h1 class="h1 hero-title">
-    {after !== undefined ? <>{before}<span class="lime">clients</span>{after}</> : site.tagline}
-  </h1>
-  <p class="lead hero-sub">{site.subline}</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary btn-lg" href={bookingUrl} target="_blank" rel="noopener">{site.cta_primary.label}<Icon name="arrow" /></a>
-    <a class="btn btn-outline btn-lg" href="/work">See my work</a>
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    {s.hero_kicker && <p class="kicker">{s.hero_kicker}</p>}
+    <h1 class="h1 hero-title" id="hero-title">
+      {line2 ? <>{line1}<br /><span class="accent">{line2}</span></> : s.tagline}
+    </h1>
+    <p class="lead hero-sub">{s.subline}</p>
+
+    {proof && (
+      <p class="proof-line">
+        <strong>{proof.before}</strong><span class="arr" aria-hidden="true"><Icon name="arrow" size={20} /></span><span class="sr-only">to</span><strong>{proof.after}</strong>
+        <span>{proof.unit} {proof.period}.</span>
+      </p>
+    )}
+
+    <div class="offer">
+      {s.hero_offer && <p class="offer-text">{s.hero_offer}</p>}
+      <span class="doodle offer-arrow" aria-hidden="true"></span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href={dmUrl} target="_blank" rel="noopener">{site.cta_dm.label}<Icon name="arrow" /></a>
+      <a class="btn btn-outline btn-lg" href={bookingUrl} target="_blank" rel="noopener">{site.cta_primary.label}</a>
+    </div>
+    <ul class="promises" aria-label="My promises">
+      {site.promises.map((p) => <li><Icon name="check" size={18} />{p}</li>)}
+    </ul>
   </div>
-  <ul class="promises" aria-label="My promises">
-    {site.promises.map((p) => <li><Icon name="check" size={18} />{p}</li>)}
-  </ul>
+
+  {photo && (
+    <div class="hero-media">
+      <div class="portrait">
+        <Picture src={photo} alt={`${site.owner}, freelance social media manager`} widths={[360, 560, 760]} sizes="(max-width: 900px) 80vw, 440px" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+      </div>
+      <svg class="plane" viewBox="0 0 64 48" aria-hidden="true">
+        <path d="M2 22 62 2 44 46 30 30z" fill="#fff" stroke="#0b0b0c" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M30 30 62 2M30 30l-4 14 10-9" fill="none" stroke="#0b0b0c" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
+      <span class="doodle plane-trail" aria-hidden="true"></span>
+      {proof && (
+        <div class="stat-card">
+          <p class="stat-nums"><span>{proof.before}</span><Icon name="arrow" size={18} /><span class="accent">{proof.after}</span></p>
+          <p class="stat-label">{proof.unit} {proof.period}</p>
+        </div>
+      )}
+      <div class="id-card">
+        <span class="id-dot" aria-hidden="true"></span>
+        <span><strong>{site.owner}</strong><br />{site.role}</span>
+      </div>
+    </div>
+  )}
 </section>
 
 <style>
-  .hero { padding-top: clamp(48px, 9vw, 104px); padding-bottom: clamp(40px, 6vw, 64px); }
-  .hero-title { max-width: 15ch; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 72px); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 80px); }
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-title { margin-top: 18px; max-width: 13ch; }
+  .hero-title .accent { display: inline-block; margin-top: .06em; }
   .hero-sub { margin-top: 22px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .promises { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
+
+  .proof-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 26px; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink); }
+  .proof-line strong { font-weight: 700; font-size: 1.15em; }
+  .proof-line .arr { display: inline-grid; color: var(--ink); }
+  .proof-line span:last-child { color: var(--text-2); }
+
+  .offer { position: relative; display: flex; align-items: flex-end; gap: 14px; margin-top: 10px; }
+  .offer-text { font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.125rem); color: var(--text-2); }
+  .offer-arrow { width: 70px; height: 30px; transform: rotate(14deg) translateY(10px); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .promises { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
   .promises li { display: inline-flex; align-items: center; gap: 8px; }
   .promises :global(svg) { color: var(--accent); }
+
+  .hero-media { position: relative; justify-self: center; width: min(100%, 440px); }
+  .portrait { position: relative; aspect-ratio: 1; border-radius: 32px; overflow: hidden; background: #6b7280; box-shadow: var(--shadow-lg); outline: 8px solid rgba(255, 255, 255, .7); }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .plane { position: absolute; top: -34px; right: -26px; width: 70px; transform: rotate(-8deg); filter: drop-shadow(0 6px 10px rgba(16, 24, 40, .18)); }
+  .plane-trail { position: absolute; top: -10px; right: 34px; width: 74px; height: 32px; transform: scaleX(-1) rotate(-12deg); opacity: .8; }
+  .stat-card { position: absolute; left: -28px; bottom: 26px; padding: 14px 18px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-lg); border: var(--border); }
+  .stat-nums { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
+  .stat-nums .accent { font-size: 1.15em; }
+  .stat-label { margin-top: 2px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+  .id-card { position: absolute; right: -18px; top: 38%; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.3; box-shadow: var(--shadow-lg); }
+  .id-card strong { font-family: var(--font-display); font-weight: 600; font-size: .875rem; }
+  .id-dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgba(61, 220, 132, .25); flex: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-media { order: -1; width: min(78%, 340px); margin-top: 24px; }
+    .stat-card { left: -14px; top: 18px; bottom: auto; padding: 10px 14px; }
+    .stat-nums { font-size: 1.25rem; }
+    .id-card { right: -12px; top: auto; bottom: -18px; }
+    .plane { width: 54px; top: -26px; right: -14px; }
+  }
   @media (max-width: 480px) {
     .hero-actions .btn { flex: 1 1 100%; }
+    .offer-arrow { display: none; }
   }
 </style>

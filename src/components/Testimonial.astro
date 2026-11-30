@@ -29,7 +29,7 @@ const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, b
 {(items.length > 0 || videos.length > 0) && (
   <section class="container section" aria-labelledby="love-title">
     <p class="kicker">Client feedback</p>
-    <h2 class="h2" id="love-title">What clients <span class="lime">say.</span></h2>
+    <h2 class="h2" id="love-title">What clients <span class="accent">say.</span></h2>
 
     <ul class:list={['love', { 'has-video': videos.length > 0 }]}>
       {videos.map(({ t, src, poster }) => (
@@ -103,7 +103,7 @@ const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, b
   .by { font-weight: 700; }
   .src { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .875rem; font-weight: 600; }
   .view { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); font-size: .875rem; font-weight: 700; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 4px; transition: color .2s; }
-  .view:hover { color: var(--accent); }
+  .view:hover { color: var(--accent-strong); }
   .tick { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
 
   /* The featured quote spans the full width, set large, with a soft lime glow. */

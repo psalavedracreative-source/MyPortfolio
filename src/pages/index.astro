@@ -11,12 +11,17 @@ import IntroVideo from '../components/IntroVideo.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import AuditForm from '../components/AuditForm.astro';
-import { site } from '../lib/content';
+import { site, faqItems, hasPlaceholder } from '../lib/content';
+
+// FAQ rich results: only answers that are fully written (no [PLACEHOLDERS]).
+const faqSchema = faqItems.filter((f) => !hasPlaceholder(f.a));
+const schema = faqSchema.length ? [{ '@type': 'FAQPage', mainEntity: faqSchema.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
 ---
 <Base
   page="home"
-  title={`${site.brand} | ${site.role}`}
-  description={`${site.tagline} ${site.subline}`}
+  title={site.seo.home.title}
+  description={site.seo.home.description}
+  schema={schema}
 >
   <Hero />
   <ClientLogos />
@@ -28,5 +33,5 @@ import { site } from '../lib/content';
   <Testimonial />
   <AuditForm />
   <Faq />
-  <CtaBand title="Want content that brings" accent="clients," after=" not just views?" text={`Book a free call or DM "GROW". I reply within 24 hours.`} dm />
+  <CtaBand title="Ready for" accent="predictable growth?" text={`DM "AUDIT" for a free 2-min content audit, or book a free call. I reply within 24 hours.`} dm />
 </Base>

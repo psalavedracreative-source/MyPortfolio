@@ -133,10 +133,10 @@ export function initChat(root: HTMLElement) {
       // No form service connected yet: hand off to email, or to Instagram DMs.
       const body = `${message}\n\n${name}\n${mail}`;
       if (data.email) {
-        location.href = `mailto:${data.email}?subject=${encodeURIComponent('GROW: website enquiry')}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:${data.email}?subject=${encodeURIComponent('AUDIT: website enquiry')}&body=${encodeURIComponent(body)}`;
         f.replaceChildren(Object.assign(document.createElement('p'), { className: 'lead-ok', textContent: 'Your email app should open with your message ready to send.' }));
       } else {
-        const a = Object.assign(document.createElement('a'), { className: 'btn btn-primary btn-sm', href: data.dmUrl, target: '_blank', rel: 'noopener', textContent: 'DM "GROW" on Instagram ↗' });
+        const a = Object.assign(document.createElement('a'), { className: 'btn btn-primary btn-sm', href: data.dmUrl, target: '_blank', rel: 'noopener', textContent: 'DM "AUDIT" on Instagram ↗' });
         const p = Object.assign(document.createElement('p'), { textContent: 'Online messages are not connected yet. Please send your message on Instagram:' });
         f.replaceChildren(p, a);
       }

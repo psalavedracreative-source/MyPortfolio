@@ -1,6 +1,6 @@
 # Patrick Brand Growth — website
 
-Personal services site for Patrick Salavedra, freelance social media manager. Three pages (Home, Work, About), a built-in AI assistant that answers client questions in the browser, and a no-code content editor at `/admin`. Every page pushes visitors to **book a free call** or **DM "GROW"**.
+Personal services site for Patrick Salavedra, freelance social media manager. Three pages (Home, Work, About), a built-in AI assistant that answers client questions in the browser, and a no-code content editor at `/admin`. Every page pushes visitors to **DM "AUDIT"** for a free 2-min content audit, or to **book a free call**.
 
 Built with [Astro](https://astro.build) (static output), TypeScript and plain CSS. Hosted on Netlify's free tier. No backend, no paid APIs.
 
@@ -140,9 +140,23 @@ Add an intent to `content/assistant-faq.json`:
 
 Edit `testimonials` in `content/site.json`. Each has the `quote` (word for word), an optional `highlight` (a phrase copied exactly from the quote, shown in lime), optional `name` and `brand`, a `source` label such as "Endorsed by client", `platform` and `url` (adds a "View on Upwork"-style link that opens the review on the freelancing platform in a new tab; with no `platform` it reads "View original review"), `featured: true` for the one shown large at the top, and `show: false` to keep one off the site without deleting it.
 
-### Colors
+### Brand (colors, fonts, look)
 
-Edit `brand/brand.json`. The lime accent, background, card color, text and muted text all come from there.
+The look follows the "Better Strategy. Predictable Growth." brand guidelines:
+
+- **Colors** (`brand/brand.json`): brushed-silver background `#ECEDEF`, white cards, navy text `#1F2738`, royal blue accent `#2864E6`, black `#0B0B0C` for pill buttons and labels. Editing that file restyles the whole site.
+- **Fonts** (self-hosted, no Google requests): **Poppins** for headings, buttons and labels; **DM Serif Display** for the one blue highlighted phrase in a headline (wrap it in `<span class="accent">`); **Inter** for body text.
+- **Signature details**: small uppercase labels with a hand-drawn arrow (`.kicker`), black pill buttons (`.btn-primary`), the paper plane on the hero photo.
+- **Main call to action**: DM "AUDIT" for a free 2-min content audit (`cta_dm` in `content/site.json`); "Book a free call" is the second option.
+- **Hero** (`content/site.json`): `tagline` (the sentence after the first full stop turns blue), `hero_kicker`, `hero_proof` (85K → 195K followers in 90 days), `hero_offer`, and the headshot in `content/about.json` → `hero_photo`.
+
+### SEO
+
+- Each page's search title and description live in `content/site.json` → `seo` (keep titles under ~60 characters and descriptions under ~160).
+- Structured data (schema.org) is generated for the website, Patrick (Person) and the business (ProfessionalService); the Home FAQ is marked up as FAQPage (only fully written answers); case studies get breadcrumbs.
+- `public/og.png` is the image shown when a link is shared (1200×630). Replace it with a new one of the same size if the headline or photo changes.
+- `robots.txt` and `sitemap-index.xml` are built automatically. Case studies that still contain `[PLACEHOLDERS]` are marked noindex and left out of the sitemap until they're filled in.
+- Lighthouse (mobile): Home 97 performance, 100 accessibility / best practices / SEO; Work and About 99–100 across the board.
 
 ---
 
@@ -221,7 +235,7 @@ In the editor you can change the work library and cover flow, the About page (do
 
 ## Quality checks
 
-- Lighthouse (mobile): Home and Work score 100 in performance, accessibility, best practices and SEO; About scores 99 performance and 100 in the rest.
+- Lighthouse (mobile): see the SEO section above.
 - Checked at 375, 768, 1280 and 1440 px wide.
 - `prefers-reduced-motion` turns off the reaction bubbles, the drifting brand logos (they show as a still grid), cover-flow and carousel animation, reel autoplay and the documentary's Ken Burns zoom.
-- `sitemap-index.xml` is generated on every build; each page has its own title, description and Open Graph image (`lime-portrait.png`).
+- `sitemap-index.xml` is generated on every build; each page has its own title, description and the shared Open Graph image (`public/og.png`).

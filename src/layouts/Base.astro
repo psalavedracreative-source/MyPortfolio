@@ -1,23 +1,53 @@
 ---
 import '@fontsource-variable/inter';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
+import '@fontsource/dm-serif-display/latin-400.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Assistant from '../components/Assistant.astro';
-import { brand, site, imageFor } from '../lib/content';
+import { brand, site, about, services, imageFor } from '../lib/content';
 
 interface Props {
   title: string;
   description: string;
   page: 'home' | 'work' | 'about';
+  /** Extra schema.org objects for this page (FAQPage, BreadcrumbList, ...). */
+  schema?: Record<string, unknown>[];
+  /** Keep this page out of search results (e.g. an unfinished draft). */
+  noindex?: boolean;
 }
-const { title, description, page } = Astro.props;
+const { title, description, page, schema = [], noindex = false } = Astro.props;
 
+const siteUrl = (Astro.site?.href ?? '/').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname === '/' ? '/' : Astro.url.pathname, Astro.site);
-const ogSrc = imageFor('assets/photos/lime-portrait.png');
-const og = ogSrc ? await getImage({ src: ogSrc, width: 1200, format: 'jpg', quality: 82 }) : null;
-const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
+// Social share image: public/og.png (1200×630, branded).
+const ogUrl = new URL('/og.png', Astro.site).href;
+const head = imageFor(about.hero_photo);
+const headshot = head ? new URL((await getImage({ src: head, width: 600, format: 'jpg', quality: 82 })).src, Astro.site).href : undefined;
+
+// One connected graph: the website, the person behind it and the service he offers.
+const personId = `${siteUrl}/#patrick`;
+const orgId = `${siteUrl}/#business`;
+const graph = [
+  { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: site.brand, inLanguage: 'en', publisher: { '@id': orgId } },
+  {
+    '@type': 'Person', '@id': personId, name: site.owner, jobTitle: site.role, image: headshot, url: `${siteUrl}/about`,
+    address: { '@type': 'PostalAddress', addressRegion: 'Surigao del Sur', addressCountry: 'PH' },
+    knowsAbout: services.map((x) => x.title), sameAs: [site.links.instagram, site.links.linkedin], worksFor: { '@id': orgId },
+  },
+  {
+    '@type': 'ProfessionalService', '@id': orgId, name: site.brand, slogan: site.tagline, description: site.subline, url: `${siteUrl}/`,
+    image: ogUrl, founder: { '@id': personId }, areaServed: 'Worldwide',
+    address: { '@type': 'PostalAddress', addressRegion: 'Surigao del Sur', addressCountry: 'PH' },
+    knowsAbout: services.map((x) => x.title), sameAs: [site.links.instagram, site.links.linkedin],
+  },
+  ...schema,
+];
 
 // Brand colors live in brand/brand.json; editing that file restyles the site.
 const brandVars = [
@@ -27,6 +57,7 @@ const brandVars = [
   `--muted:${brand.muted}`,
   `--accent:${brand.accent}`,
   `--accent-ink:${brand.accent_text}`,
+  `--ink:${brand.ink}`,
 ].join(';');
 ---
 <!doctype html>
@@ -37,8 +68,11 @@ const brandVars = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <meta name="author" content={site.owner} />
     <meta name="theme-color" content={brand.bg} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
@@ -46,24 +80,17 @@ const brandVars = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    {ogUrl && <meta property="og:image" content={ogUrl} />}
-    {og && <meta property="og:image:width" content={String(og.attributes.width ?? 1200)} />}
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.brand}: ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {ogUrl && <meta name="twitter:image" content={ogUrl} />}
+    <meta name="twitter:image" content={ogUrl} />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: site.brand,
-      founder: site.owner,
-      description: site.subline,
-      areaServed: 'Worldwide',
-      address: site.location,
-      sameAs: [site.links.instagram, site.links.linkedin],
-      url: Astro.site?.href,
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
 
     <!-- Netlify Identity: only loaded when arriving from a CMS invite / password reset link -->
     <script is:inline>

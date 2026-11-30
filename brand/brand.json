@@ -1,12 +1,16 @@
 {
   "name": "Patrick Brand Growth",
   "handle": "@patrickbrandgrowth",
-  "bg": "#0E0F13",
-  "surface": "#181A21",
-  "text": "#F4F4F0",
-  "muted": "#9A9CA6",
-  "accent": "#C8F54A",
-  "accent_text": "#0E0F13",
-  "font": "Inter",
+  "tagline": "Your growth partner",
+  "bg": "#ECEDEF",
+  "surface": "#FFFFFF",
+  "text": "#1F2738",
+  "muted": "#586073",
+  "accent": "#2864E6",
+  "accent_text": "#FFFFFF",
+  "ink": "#0B0B0C",
+  "font_display": "Poppins",
+  "font_accent": "DM Serif Display",
+  "font_body": "Inter",
   "logo": null
 }

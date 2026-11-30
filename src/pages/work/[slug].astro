@@ -5,7 +5,7 @@ import Lightbox from '../../components/Lightbox.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
-import { site, caseStudies, imageFor, keep } from '../../lib/content';
+import { site, caseStudies, imageFor, keep, hasPlaceholder } from '../../lib/content';
 
 export function getStaticPaths() {
   return caseStudies.map((c, i) => ({ params: { slug: c.slug }, props: { i } }));
@@ -14,6 +14,17 @@ const { i } = Astro.props as { i: number };
 const c = caseStudies[i];
 const next = caseStudies.length > 1 ? caseStudies[(i + 1) % caseStudies.length] : null;
 const logo = imageFor(c.logo);
+// A case study still holding [PLACEHOLDERS] is kept out of search results until it's written.
+const isDraft = hasPlaceholder([c.brand, c.headline, c.summary, c.results]);
+const siteUrl = (Astro.site?.href ?? '/').replace(/\/$/, '');
+const schema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteUrl}/work` },
+    { '@type': 'ListItem', position: 3, name: c.brand, item: `${siteUrl}/work/${c.slug}` },
+  ],
+}];
 
 // While drafts are hidden, leave out any part that is still a placeholder.
 const proof = c.proof.filter((p) => keep(p));
@@ -22,7 +33,7 @@ const samples = c.samples.filter((s) => keep(s));
 const quote = c.quote && keep(c.quote) ? c.quote : null;
 const approach = c.approach.filter((a) => keep(a));
 ---
-<Base page="work" title={`${c.brand}: case study | ${site.brand}`} description={c.summary}>
+<Base page="work" title={`${c.headline} | Case study`} description={c.summary} schema={schema} noindex={isDraft}>
   <article class="container cs-page">
     <a class="back" href="/work"><Icon name="arrow-left" size={18} />All work</a>
 
@@ -64,7 +75,7 @@ const approach = c.approach.filter((a) => keep(a));
 
     {proof.length > 0 && (
       <section class="sec" aria-labelledby="proof-title">
-        <h2 class="h2" id="proof-title">The <span class="lime">proof.</span></h2>
+        <h2 class="h2" id="proof-title">The <span class="accent">proof.</span></h2>
         <p class="sec-sub">Straight from the analytics. Click a screenshot to see it full size.</p>
         <ul class="proof">
           {proof.map((p) => (
@@ -79,7 +90,7 @@ const approach = c.approach.filter((a) => keep(a));
 
     {ba && (
       <section class="sec" aria-labelledby="ba-title">
-        <h2 class="h2" id="ba-title">Before <span class="lime">&amp; after.</span></h2>
+        <h2 class="h2" id="ba-title">Before <span class="accent">&amp; after.</span></h2>
         <div class="ba">
           <figure>
             <Shot src={ba.before} alt={`${c.brand} before`} label="Before" ratio="4 / 5" group="ba" caption={`Before · ${ba.caption}`} />
@@ -96,7 +107,7 @@ const approach = c.approach.filter((a) => keep(a));
 
     {samples.length > 0 && (
       <section class="sec" aria-labelledby="samples-title">
-        <h2 class="h2" id="samples-title">The <span class="lime">work.</span></h2>
+        <h2 class="h2" id="samples-title">The <span class="accent">work.</span></h2>
         <ul class="samples">
           {samples.map((s, n) => <li><Shot src={s} alt={`${c.brand}, content sample ${n + 1}`} label="Post or reel" ratio="4 / 5" group="samples" sizes="(max-width: 760px) 50vw, 380px" /></li>)}
         </ul>
@@ -130,7 +141,7 @@ const approach = c.approach.filter((a) => keep(a));
   .back:hover { color: var(--text); }
   .cs-hero { display: flex; flex-direction: column; gap: 16px; margin-top: clamp(20px, 3vw, 32px); max-width: 900px; }
   .cs-id { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .cs-logo { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: var(--border); }
+  .cs-logo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); }
   .cs-logo :global(img) { width: 42px; height: 42px; object-fit: contain; }
   .cs-title { font-size: clamp(2rem, 5vw, 3.5rem); }
   .cs-period { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; }

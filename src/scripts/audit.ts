@@ -56,23 +56,23 @@ export function initAudit(form: HTMLFormElement) {
         fd.set('_subject', `Free audit request: ${name}`);
         const res = await fetch(cfg.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
-        return done(`Thanks, ${name}!`, `${cfg.owner} will send your 3 quick fixes within 24 hours. Keep an eye on your inbox.`);
+        return done(`Thanks, ${name}!`, `${cfg.owner} will send your free content audit within 24 hours. Keep an eye on your inbox.`);
       } catch {
         btn.disabled = false;
         btn.innerHTML = label;
-        return fail("That didn't send. Please try again in a moment, or DM \"GROW\" on Instagram.");
+        return fail("That didn't send. Please try again in a moment, or DM \"AUDIT\" on Instagram.");
       }
     }
 
     // No form service connected yet.
-    const body = `Free profile audit request\n\nName: ${name}\nEmail: ${mail}\nPage: ${page}\nPlatform: ${fd.get('platform')}\nGoal: ${String(fd.get('goal') || '').trim() || '-'}`;
+    const body = `Free content audit request\n\nName: ${name}\nEmail: ${mail}\nPage: ${page}\nPlatform: ${fd.get('platform')}\nGoal: ${String(fd.get('goal') || '').trim() || '-'}`;
     if (cfg.email) {
       location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(`Free audit request: ${name}`)}&body=${encodeURIComponent(body)}`;
       return done('Almost there', 'Your email app should open with your request ready. Just press send.');
     }
     const copy = async () => { try { await navigator.clipboard.writeText(body); } catch { /* clipboard blocked: the DM still works */ } };
     await copy();
-    const dm = el('a', { className: 'btn btn-primary', href: cfg.dmUrl, target: '_blank', rel: 'noopener', textContent: 'DM "GROW" on Instagram ↗' });
+    const dm = el('a', { className: 'btn btn-primary', href: cfg.dmUrl, target: '_blank', rel: 'noopener', textContent: 'DM "AUDIT" on Instagram ↗' });
     done('One last step', 'Online requests are not connected yet. Your details are copied: paste them in an Instagram DM and I\'ll reply within 24 hours.', dm);
   });
 }

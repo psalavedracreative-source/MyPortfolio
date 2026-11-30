@@ -36,20 +36,20 @@ const top = c.results.slice(0, 2);
   .cs { display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 3vw, 30px); border-radius: 26px; color: var(--text); text-decoration: none; transition: transform .25s ease, border-color .25s ease; background: radial-gradient(130% 120% at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%), var(--surface); }
   .cs:hover { transform: translateY(-4px); border-color: var(--line-2); }
   .cs-top { display: flex; align-items: center; gap: 14px; }
-  .cs-logo { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--bg); border: var(--border); color: var(--accent); font-weight: 800; }
+  .cs-logo { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--ink); border: 0; color: #fff; font-weight: 800; }
   .cs-logo :global(img) { width: 40px; height: 40px; object-fit: contain; }
   .cs-meta { display: flex; flex-direction: column; min-width: 0; }
   .cs-brand { font-weight: 800; }
   .cs-sub { color: var(--muted); font-size: .875rem; }
   .cs-head { font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
   .cs-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .cs-res li { padding: 12px 14px; border-radius: 16px; background: var(--bg); border: var(--border); }
+  .cs-res li { padding: 12px 14px; border-radius: 16px; background: var(--surface-2); border: var(--border); }
   .cs-label { display: block; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .cs-nums { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 800; flex-wrap: wrap; }
   .cs-nums :global(svg) { color: var(--muted); }
   .cs-before { color: var(--muted); }
-  .cs-after { color: var(--accent); font-size: 1.25rem; }
-  .cs-more { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+  .cs-after { color: var(--accent-strong); font-size: 1.25rem; }
+  .cs-more { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-strong); }
   .cs:hover .cs-more :global(svg) { transform: translateX(3px); }
   .cs-more :global(svg) { transition: transform .2s; }
 </style>
