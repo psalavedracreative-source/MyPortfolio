@@ -53,7 +53,7 @@ const KIND = [
   { d: ICON.fire, bg: '#FF7A1A' },
   { d: ICON.star, bg: '#8FB82A' },
 ];
-const bubbles = ['4%', '12%', '20%', '28%', '36%', '44%', '52%', '60%', '68%', '76%', '84%', '91%', '16%', '72%'].map((left, i) => ({
+const bubbles = ['5%', '18%', '33%', '50%', '67%', '82%', '92%', '26%'].map((left, i) => ({
   left, ...KIND[i % 4], size: 44 + ((i * 7) % 22), dur: (5 + ((i * 1.3) % 3)).toFixed(1), delay: (-((i * 0.9) % 6)).toFixed(1),
 }));
 const flowBubbles = ['8%', '22%', '38%', '52%', '66%', '80%', '30%'].map((left, i) => ({
@@ -82,16 +82,16 @@ const comments = reactions.map((c, i) => ({
 ---
 <section class="proof section" id="proof" aria-labelledby="proof-title" data-proof={cards.length ? '' : undefined}>
   <div class="container">
-    <div class="section-head center">
-      <p class="kicker">The proof</p>
+    <div class="sec-head">
+      <p class="eyebrow">The proof</p>
       <h2 class="h2" id="proof-title">Don't take my word <span class="accent">for it.</span></h2>
-      <p class="lead">Real reactions. Real numbers.</p>
+      <p class="lead">Real comments from real audiences on content I've made.</p>
     </div>
 
     <!-- Cover -->
     <div class="cover-wrap" data-view="cover">
       <Cover class="cover" {...coverAttrs}>
-        <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE · Client reactions</span>
+        <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live · Audience reactions</span>
         <span class="tap-badge" aria-hidden="true">Tap to open</span>
         <span class="reactions" aria-hidden="true">
           {bubbles.map((b) => (
@@ -193,7 +193,7 @@ const comments = reactions.map((c, i) => ({
   .bub {
     position: absolute; bottom: -70px; width: var(--s); height: var(--s); border-radius: 50%;
     display: grid; place-items: center; background: var(--c);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, .4); opacity: 0;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .35); opacity: 0;
     animation: rise var(--dur) ease-in var(--delay) infinite;
   }
   .bub svg { width: 54%; height: 54%; fill: #fff; }
@@ -218,11 +218,14 @@ const comments = reactions.map((c, i) => ({
   @keyframes riseSlow { 0% { transform: translateY(0); opacity: 0 } 10% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateY(-600px); opacity: 0 } }
 
   /* ---------- cover ---------- */
-  .cover-wrap { max-width: 1000px; margin: 0 auto; }
+  .cover-wrap { margin: 0 auto; }
   .cover {
     position: relative; display: block; width: 100%; height: clamp(420px, 56vw, 540px);
-    border: 0; border-radius: 32px; color: #fff;
-    background: radial-gradient(90% 120% at 50% 0%, #1d2c52 0%, transparent 60%), radial-gradient(70% 90% at 100% 100%, #14213f 0%, transparent 60%), var(--ink);
+    border: 0; border-radius: var(--r-lg); color: #fff;
+    background:
+      radial-gradient(60% 80% at 50% 110%, rgba(40, 100, 230, .45), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 100% 48px,
+      var(--ink);
     text-align: left; padding: 0; overflow: hidden; cursor: pointer; box-shadow: var(--shadow-lg);
     transition: transform .3s var(--ease), box-shadow .3s;
   }
@@ -230,14 +233,14 @@ const comments = reactions.map((c, i) => ({
   .cover .accent { color: #7ea6ff; }
   .live-badge, .tap-badge {
     position: absolute; top: 20px; z-index: 3; display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(255, 255, 255, .1); color: #fff; backdrop-filter: blur(6px); border-radius: 999px; padding: 9px 15px; font-family: var(--font-display); font-size: .8125rem; font-weight: 600; letter-spacing: .04em;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); color: #fff; backdrop-filter: blur(6px); border-radius: 999px; padding: 8px 14px; font-family: var(--font-display); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   }
   .live-badge { left: 20px; }
   .tap-badge { right: 20px; color: #c6cbd6; font-weight: 500; }
   .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35 } }
   .cover-body { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 0 24px; pointer-events: none; }
-  .cover-title { font-family: var(--font-display); font-size: clamp(2.125rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; text-shadow: 0 4px 24px rgba(11, 11, 12, .85); }
+  .cover-title { font-family: var(--font-display); font-size: clamp(2.125rem, 5.4vw, 4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.04; text-shadow: 0 4px 24px rgba(11, 11, 12, .85); }
   .see-btn { background: #fff; color: var(--ink); }
   .cover:hover .see-btn :global(svg) { transform: translateX(4px); }
 

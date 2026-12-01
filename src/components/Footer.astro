@@ -1,31 +1,60 @@
 ---
 import Icon from './Icon.astro';
-import { site, email, showDrafts } from '../lib/content';
+import { site, email, showDrafts, dmUrl, pricingVisible } from '../lib/content';
 const year = new Date().getFullYear();
+const pages = [
+  { href: '/#services', label: 'Services' },
+  { href: '/work', label: 'Work' },
+  ...(pricingVisible ? [{ href: '/#pricing', label: 'Pricing' }] : []),
+  { href: '/about', label: 'About' },
+  { href: '/#faq', label: 'FAQ' },
+];
 ---
-<footer class="footer">
-  <div class="container footer-inner">
-    <a href="/" class="logo"><span class="logo-dot" aria-hidden="true"></span>{site.brand}</a>
-    <ul class="footer-links">
-      <li><a href={site.links.instagram} target="_blank" rel="noopener"><Icon name="instagram" />Instagram</a></li>
-      <li><a href={site.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
-      <li>
-        {email
-          ? <a href={`mailto:${email}`}><Icon name="mail" />{email}</a>
-          : showDrafts && <span class="placeholder"><Icon name="mail" />{site.links.email}</span>}
-      </li>
-    </ul>
-    <p class="copy">© {year} {site.owner}. {site.location}.</p>
+<footer class="footer dark">
+  <div class="container">
+    <div class="footer-top">
+      <div class="brand">
+        <a href="/" class="logo"><span class="logo-dot" aria-hidden="true"></span>{site.brand}</a>
+        <p class="tag">{site.tagline}</p>
+        <a class="btn btn-light btn-sm" href={dmUrl} target="_blank" rel="noopener">{site.cta_dm.label}<Icon name="arrow" /></a>
+      </div>
+      <nav class="col" aria-label="Footer">
+        <p class="col-k">Pages</p>
+        <ul>{pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+      </nav>
+      <div class="col">
+        <p class="col-k">Contact</p>
+        <ul>
+          <li><a href={site.links.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} />Instagram</a></li>
+          <li><a href={site.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={18} />LinkedIn</a></li>
+          {email
+            ? <li><a href={`mailto:${email}`}><Icon name="mail" size={18} />{email}</a></li>
+            : showDrafts && <li><span class="placeholder"><Icon name="mail" size={18} />{site.links.email}</span></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {year} {site.owner}</p>
+      <p>{site.location}</p>
+    </div>
   </div>
 </footer>
 
 <style>
-  .footer { border-top: 1px solid var(--line-2); margin-top: clamp(48px, 8vw, 96px); background: rgba(255, 255, 255, .35); }
-  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-block: 32px calc(32px + env(safe-area-inset-bottom, 0px)); }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
-  .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .footer-links a, .footer-links .placeholder { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-weight: 600; font-size: .9375rem; transition: color .2s; }
-  .footer-links a:hover { color: var(--accent-strong); }
-  .copy { width: 100%; color: var(--muted); font-size: .875rem; }
+  .footer { border-top: 1px solid rgba(255, 255, 255, .1); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .footer-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .7fr) minmax(0, 1fr); gap: 36px clamp(24px, 5vw, 64px); padding-block: clamp(48px, 7vw, 72px) 40px; }
+  .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; color: #fff; }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(40, 100, 230, .3); }
+  .tag { color: var(--muted); max-width: 22rem; }
+  .btn-light { background: #fff; color: var(--ink); margin-top: 4px; }
+  .btn-light:hover { background: #e9ecf3; }
+  .col-k { font-family: var(--font-display); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--quiet); margin-bottom: 12px; }
+  .col ul { display: flex; flex-direction: column; gap: 2px; }
+  .col a, .col .placeholder { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text-2); font-size: .9375rem; transition: color .2s; overflow-wrap: anywhere; }
+  .col a:hover { color: #fff; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--quiet); font-size: .875rem; }
+  @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  /* room for the sticky DM button on phones */
+  @media (max-width: 600px) { .footer-bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
 </style>

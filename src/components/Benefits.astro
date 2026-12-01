@@ -4,33 +4,44 @@ import { home } from '../lib/content';
 const b = home.benefits;
 type IconName = Parameters<typeof Icon>[0]['name'];
 ---
-<section class="container section" id="why" aria-labelledby="why-title">
-  <div class="section-head">
-    <p class="kicker">{b.kicker}</p>
-    <h2 class="h2" id="why-title">{b.title} <span class="accent">{b.accent}</span></h2>
-    <p class="lead">{b.intro}</p>
+<section class="why dark" id="why" aria-labelledby="why-title">
+  <div class="container section" data-reveal>
+    <div class="sec-head">
+      <p class="eyebrow">{b.kicker}</p>
+      <h2 class="h2" id="why-title">{b.title} <span class="accent">{b.accent}</span></h2>
+      <p class="lead">{b.intro}</p>
+    </div>
+    <ul class="grid">
+      {b.items.map((it) => (
+        <li class="ben">
+          <span class="ico" aria-hidden="true"><Icon name={it.icon as IconName} size={22} /></span>
+          <h3 class="h3">{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
-  <ul class="grid">
-    {b.items.map((it, i) => (
-      <li class:list={['card ben', { dark: i === 0 }]}>
-        <span class="ico"><Icon name={it.icon as IconName} size={24} /></span>
-        <h3 class="h3">{it.title}</h3>
-        <p>{it.text}</p>
-      </li>
-    ))}
-  </ul>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .ben { display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 3vw, 30px); border-radius: var(--r-md); }
-  .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); margin-bottom: 6px; }
+  .why { position: relative; overflow: hidden; }
+  /* soft blue light in one corner */
+  .why::before { content: ''; position: absolute; width: 720px; height: 720px; right: -260px; top: -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 100, 230, .32), transparent); pointer-events: none; }
+  .why .container { position: relative; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+  .ben { display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 3vw, 36px) clamp(18px, 2.5vw, 32px) clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); }
+  .ben:not(:nth-child(3n + 1)) { padding-left: clamp(18px, 2.5vw, 32px); border-left: 1px solid var(--line); }
+  .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(126, 166, 255, .12); color: #a9c2ff; margin-bottom: 10px; }
+  .ben .h3 { color: #fff; }
   .ben p { color: var(--muted); }
-  /* the first benefit is the headline one */
-  .ben.dark { background: radial-gradient(120% 120% at 100% 0%, #1d2c52 0%, transparent 60%), var(--ink); border-color: var(--ink); color: #fff; }
-  .ben.dark .h3 { color: #fff; }
-  .ben.dark p { color: #c6cbd6; }
-  .ben.dark .ico { background: rgba(126, 166, 255, .16); color: #a9c2ff; }
-  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ben:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+    .ben:nth-child(even) { padding-left: clamp(18px, 2.5vw, 32px); border-left: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .ben:nth-child(even) { padding-left: 0; border-left: 0; }
+    .ben { padding-right: 0; }
+  }
 </style>

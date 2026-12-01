@@ -5,60 +5,70 @@ import { pricing, home, bookingUrl, keep, tidy } from '../lib/content';
 const packages = pricing.packages.filter((p) => keep([p.name, p.price]));
 ---
 {packages.length > 0 && (
-  <section class="container section" id="pricing" aria-labelledby="pricing-title">
-    <div class="section-head center">
-      <p class="kicker">{pricing.kicker}</p>
+  <section class="container section" id="pricing" aria-labelledby="pricing-title" data-reveal>
+    <div class="sec-head">
+      <p class="eyebrow">{pricing.kicker}</p>
       <h2 class="h2" id="pricing-title">{pricing.title} <span class="accent">{pricing.accent}</span></h2>
       <p class="lead">{pricing.intro}</p>
     </div>
 
     <ul class="plans">
       {packages.map((p) => (
-        <li class:list={['card plan', { hot: p.featured }]}>
-          {p.badge && keep(p.badge) && <span class="badge">{p.badge}</span>}
-          <h3 class="plan-name">{p.name}</h3>
+        <li class:list={['plan', { hot: p.featured }]}>
+          <div class="plan-top">
+            <h3 class="plan-name">{p.name}</h3>
+            {p.badge && keep(p.badge) && <span class="badge">{p.badge}</span>}
+          </div>
           <p class="plan-for">{tidy(p.for)}</p>
           <p class="plan-price"><span class="from">from</span><span class="amt">{p.price}</span><span class="per">{p.period}</span></p>
+          <a class:list={['btn', p.featured ? 'btn-light' : 'btn-outline']} href={bookingUrl} target="_blank" rel="noopener">Book a free call<Icon name="arrow" /></a>
           <ul class="incl">
-            {p.includes.filter((x) => keep(x)).map((x) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>{x}</li>)}
+            {p.includes.filter((x) => keep(x)).map((x) => <li><Icon name="check" size={16} />{x}</li>)}
           </ul>
-          <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-outline']} href={bookingUrl} target="_blank" rel="noopener">Book a free call<Icon name="arrow" /></a>
         </li>
       ))}
     </ul>
 
-    <ul class="assure">
-      {home.pricing_reassurance.map((r) => (
-        <li class="card"><span class="a-ico" aria-hidden="true"><Icon name="check" size={18} /></span><div><h3>{r.title}</h3><p>{r.text}</p></div></li>
-      ))}
-    </ul>
-    <p class="custom">{pricing.custom}</p>
+    <div class="plans-foot">
+      <ul class="assure">
+        {home.pricing_reassurance.map((r) => (
+          <li><span class="a-ico" aria-hidden="true"><Icon name="check" size={16} /></span><div><h3>{r.title}</h3><p>{r.text}</p></div></li>
+        ))}
+      </ul>
+      <p class="custom">{pricing.custom}</p>
+    </div>
   </section>
 )}
 
 <style>
-  .section-head .lead { max-width: 56ch; }
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-  .plan { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 32px); border-radius: 26px; }
-  .plan.hot { border-color: var(--accent); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), var(--surface); }
-  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 5px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .plan-name { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
-  .plan-for { color: var(--muted); min-height: 3em; }
-  .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding-block: 6px 4px; }
-  .from { color: var(--muted); font-weight: 600; }
-  .amt { font-size: clamp(2.25rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  .hot .amt { color: var(--accent); }
-  .per { color: var(--muted); font-weight: 600; }
-  .incl { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: var(--border); flex: 1; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 32px); border-radius: var(--r-lg); background: var(--surface); border: var(--border); }
+  .plan.hot { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: var(--shadow-lg); }
+  .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan-name { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+  .badge { white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--font-display); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .plan-for { color: var(--muted); min-height: 3.2em; font-size: .9375rem; }
+  .hot .plan-for { color: #b9bfcc; }
+  .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding-block: 4px 6px; }
+  .from, .per { color: var(--muted); font-size: .9375rem; font-weight: 500; }
+  .hot .from, .hot .per { color: #b9bfcc; }
+  .amt { font-family: var(--font-display); font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .plan .btn { justify-content: center; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { background: #e9ecf3; }
+  .incl { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 20px; border-top: var(--border); flex: 1; font-size: .9375rem; }
+  .hot .incl { border-top-color: rgba(255, 255, 255, .14); }
   .incl li { display: flex; gap: 10px; align-items: flex-start; }
-  .tick { flex: none; margin-top: 3px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
-  .plan .btn { justify-content: center; margin-top: 8px; }
-  .assure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: 28px auto 0; }
-  .assure li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: var(--r-md); }
-  .assure h3 { font-size: 1.0625rem; font-weight: 600; }
-  .assure p { margin-top: 4px; color: var(--muted); font-size: .9375rem; }
-  .a-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: #fff; }
-  @media (max-width: 700px) { .assure { grid-template-columns: 1fr; } }
-  .custom { margin-top: 8px; color: var(--muted); text-align: center; }
-  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } .plan.hot { order: -1; } .plan-for { min-height: 0; } }
+  .incl :global(svg) { flex: none; margin-top: 3px; color: var(--accent); }
+  .hot .incl :global(svg) { color: #7ea6ff; }
+
+  .plans-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+  .assure { display: flex; flex-wrap: wrap; gap: 16px 36px; }
+  .assure li { display: flex; gap: 12px; align-items: flex-start; max-width: 18rem; }
+  .assure h3 { font-size: 1rem; font-weight: 600; }
+  .assure p { margin-top: 2px; color: var(--muted); font-size: .9375rem; }
+  .a-ico { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); }
+  .custom { color: var(--muted); font-size: .9375rem; max-width: 24rem; }
+  @media (min-width: 1000px) { .custom { text-align: right; } }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 480px; } .plan.hot { order: -1; } .plan-for { min-height: 0; } }
 </style>

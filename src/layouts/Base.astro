@@ -114,5 +114,17 @@ const brandVars = [
     <Footer />
     <StickyCta />
     <Assistant />
+    <!-- Sections fade up as they scroll into view (skipped with reduced motion; visible without JS). -->
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); } });
+        document.documentElement.classList.add('js');
+      })();
+    </script>
   </body>
 </html>

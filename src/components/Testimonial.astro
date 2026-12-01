@@ -27,9 +27,12 @@ const rest = texts.filter((t) => t !== featured);
 const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, big: false }))] : [];
 ---
 {(items.length > 0 || videos.length > 0) && (
-  <section class="container section" aria-labelledby="love-title">
-    <p class="kicker">Client feedback</p>
-    <h2 class="h2" id="love-title">What clients <span class="accent">say.</span></h2>
+  <section class="container section" aria-labelledby="love-title" data-reveal>
+    <div class="sec-head">
+      <p class="eyebrow">Client feedback</p>
+      <h2 class="h2" id="love-title">What clients <span class="accent">say.</span></h2>
+      <p class="lead">Word for word, from the people I've worked with.</p>
+    </div>
 
     <ul class:list={['love', { 'has-video': videos.length > 0 }]}>
       {videos.map(({ t, src, poster }) => (
@@ -54,7 +57,7 @@ const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, b
         return (
           <li class:list={['card note', { big }]}>
             <figure>
-              <span class="mark" aria-hidden="true">“</span>
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14C0 6 4.6 1.3 12.6 0l1.2 3.4C9.4 4.8 7.3 7.6 7 11.5h6V24zm18 0V14c0-8 4.6-12.7 12.6-14l1.2 3.4c-4.4 1.4-6.5 4.2-6.8 8.1h6V24z"/></svg></span>
               <blockquote>
                 <p>{p.before}{p.mark && <strong>{p.mark}</strong>}{p.after}</p>
               </blockquote>
@@ -91,13 +94,14 @@ const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, b
 )}
 
 <style>
-  .love { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
-  .note { position: relative; overflow: hidden; padding: clamp(22px, 3vw, 30px); border-radius: 26px; }
+  .love { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .note { position: relative; overflow: hidden; padding: clamp(22px, 3vw, 30px); border-radius: var(--r-md); }
   .note figure { display: flex; flex-direction: column; height: 100%; }
-  .mark { display: block; height: .5em; font-size: 4rem; font-weight: 800; line-height: .9; color: var(--accent); font-family: Georgia, 'Times New Roman', serif; }
-  blockquote { flex: 1; margin-top: 18px; }
-  blockquote p { color: var(--muted); font-size: 1.0625rem; line-height: 1.6; }
-  blockquote strong { color: var(--text); font-weight: 700; }
+  .mark { display: block; color: var(--accent); }
+  .mark svg { width: 26px; height: auto; }
+  blockquote { flex: 1; margin-top: 20px; }
+  blockquote p { color: var(--text-2); font-size: 1.0625rem; line-height: 1.6; }
+  blockquote strong { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
   figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; padding-top: 18px; border-top: var(--border); }
   .av { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; }
   .by { font-weight: 700; }
@@ -106,13 +110,12 @@ const items = featured ? [{ t: featured, big: true }, ...rest.map((t) => ({ t, b
   .view:hover { color: var(--accent-strong); }
   .tick { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
 
-  /* The featured quote spans the full width, set large, with a soft lime glow. */
-  .note.big { grid-column: 1 / -1; padding: clamp(28px, 5vw, 56px); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%), var(--surface); }
-  .big .mark { font-size: clamp(4.5rem, 9vw, 7rem); }
-  .note.big::after { content: '”'; position: absolute; right: clamp(8px, 4vw, 48px); bottom: -0.38em; font: 800 clamp(14rem, 30vw, 26rem)/1 Georgia, 'Times New Roman', serif; color: var(--accent); opacity: .07; pointer-events: none; }
-  .big blockquote { margin-top: clamp(22px, 3vw, 34px); }
-  .big blockquote p { color: var(--text); font-size: clamp(1.375rem, 3vw, 2.125rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; max-width: 40ch; text-wrap: pretty; position: relative; }
-  .big blockquote strong { color: var(--accent); font-weight: 800; }
+  /* The featured quote spans the full width, set large. */
+  .note.big { grid-column: 1 / -1; padding: clamp(28px, 5vw, 56px); }
+  .big .mark svg { width: clamp(32px, 4vw, 44px); }
+  .big blockquote { margin-top: clamp(22px, 3vw, 32px); }
+  .big blockquote p { color: var(--ink); font-family: var(--font-display); font-size: clamp(1.375rem, 3vw, 2.125rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.3; max-width: 38ch; text-wrap: pretty; }
+  .big blockquote strong { color: var(--accent-strong); font-weight: 600; background: none; }
 
   /* Video testimonial sits beside the featured quote (which then takes two columns). */
   .has-video .note.big { grid-column: span 2; grid-row: 1; }

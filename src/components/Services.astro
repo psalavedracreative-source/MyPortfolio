@@ -6,76 +6,91 @@ const iconFor = (id: string) => ((known as readonly string[]).includes(id) ? id 
 // What comes with every package (same wording as the assistant's "included" answer).
 const included = ['Content plan', 'Design & editing', 'Captions', 'Posting'];
 ---
-<section class="container section services" id="services" aria-labelledby="services-title">
-  <div class="svc-head">
-    <div class="section-head">
-      <p class="kicker">Services</p>
-      <h2 class="h2" id="services-title">What I can do for <span class="accent">your brand.</span></h2>
+<section class="container section services" id="services" aria-labelledby="services-title" data-reveal>
+  <div class="sec-head">
+    <p class="eyebrow">Services</p>
+    <h2 class="h2" id="services-title">What I can do for <span class="accent">your brand.</span></h2>
+    <div class="sec-head-side">
       <p class="lead">Pick one service, or hand me your whole social media. Every service is built around one goal: turning followers into clients.</p>
+    </div>
+  </div>
+
+  <ul class="svc-list">
+    {services.map((s, i) => (
+      <li class="svc">
+        <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="svc-title"><span class="svc-ico" aria-hidden="true"><Icon name={iconFor(s.id)} size={22} /></span>{s.title}</h3>
+        <p class="svc-text">{s.text}</p>
+        <a class="svc-cta" href={dmUrl} target="_blank" rel="noopener">
+          <span class="svc-cta-label">Ask about this</span><span class="sr-only">: {s.title} (Instagram DM)</span>
+          <span class="svc-arrow" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="svc-foot">
+    <div class="included">
+      <p class="included-k">Every package includes</p>
+      <ul>
+        {included.map((x) => <li><Icon name="check" size={16} />{x}</li>)}
+      </ul>
     </div>
     <a class="unsure" href={dmUrl} target="_blank" rel="noopener">
       <span class="unsure-q">Not sure where to start?</span>
       <span class="unsure-a">{site.cta_dm.label} for a free audit <Icon name="arrow" size={18} /></span>
     </a>
   </div>
-
-  <ul class="svc-grid">
-    {services.map((s, i) => (
-      <li class="card svc">
-        <div class="svc-top">
-          <span class="svc-ico"><Icon name={iconFor(s.id)} size={24} /></span>
-          <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        </div>
-        <h3 class="h3">{s.title}</h3>
-        <p>{s.text}</p>
-        <a class="svc-cta" href={dmUrl} target="_blank" rel="noopener" >Ask about this<span class="sr-only">: {s.title} (Instagram DM)</span> <Icon name="arrow" size={16} /></a>
-      </li>
-    ))}
-  </ul>
-
-  <div class="included">
-    <p class="included-k">Every package includes</p>
-    <ul>
-      {included.map((x) => <li><span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>{x}</li>)}
-    </ul>
-  </div>
 </section>
 
 <style>
-  .svc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: clamp(28px, 4vw, 44px); }
-  .svc-head .section-head { margin-bottom: 0; max-width: 40rem; }
-  .unsure { display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; border-radius: 20px; background: var(--ink); color: #fff; box-shadow: var(--shadow-lg); transition: transform .25s var(--ease); }
-  .unsure:hover { transform: translateY(-2px); }
-  .unsure-q { color: #c6cbd6; font-size: .875rem; }
-  .unsure-a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; }
+  .svc-list { border-top: 1px solid var(--line-2); counter-reset: none; }
+  .svc {
+    position: relative; display: grid; grid-template-columns: 36px minmax(0, 1.1fr) minmax(0, 1.2fr) auto; gap: 8px clamp(16px, 3vw, 40px); align-items: center;
+    padding: clamp(20px, 2.6vw, 28px) clamp(4px, 1.5vw, 20px); border-bottom: 1px solid var(--line-2);
+    transition: background .3s var(--ease);
+  }
+  .svc::before { content: ''; position: absolute; inset: 0 calc(-1 * clamp(0px, 1vw, 12px)); z-index: -1; border-radius: 16px; background: #fff; opacity: 0; transform: scale(.985); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .svc:hover::before { opacity: 1; transform: none; }
+  .svc { isolation: isolate; }
+  .svc-num { font-family: var(--font-display); font-size: .875rem; font-weight: 600; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .svc-title { display: flex; align-items: center; gap: 14px; font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--text); }
+  .svc-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line-2); color: var(--accent-strong); background: rgba(255, 255, 255, .7); transition: background .3s, color .3s, border-color .3s; }
+  .svc:hover .svc-ico { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .svc-text { color: var(--muted); }
+  .svc-cta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--text); white-space: nowrap; }
+  .svc-cta-label { opacity: 0; transform: translateX(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .svc:hover .svc-cta-label, .svc-cta:focus-visible .svc-cta-label { opacity: 1; transform: none; }
+  .svc-arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }
+  .svc:hover .svc-arrow { background: var(--ink); border-color: var(--ink); color: #fff; transform: rotate(-45deg); }
+  /* the whole row is clickable, through its link */
+  .svc-cta::after { content: ''; position: absolute; inset: 0; }
 
-  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .svc { position: relative; padding: clamp(24px, 3vw, 30px); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; transition: border-color .25s, transform .3s var(--ease), box-shadow .3s; }
-  .svc:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-  .svc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-  .svc-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); transition: background .25s, color .25s; }
-  .svc:hover .svc-ico { background: var(--accent); color: #fff; }
-  .svc-num { font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: #8a91a1; transition: color .25s; }
-  .svc:hover .svc-num { color: var(--accent); }
-  .svc p { color: var(--muted); flex: 1; }
-  .svc-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: .9375rem; color: var(--ink); }
-  .svc-cta :global(svg) { transition: transform .2s; }
-  .svc-cta:hover { color: var(--accent-strong); }
-  .svc-cta:hover :global(svg) { transform: translateX(3px); }
-  /* the whole card is clickable, through its link */
-  .svc-cta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-
-  .included { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 24px; padding: 18px 22px; border-radius: 999px; background: rgba(255, 255, 255, .6); border: var(--border); }
+  .svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: clamp(28px, 4vw, 40px); }
+  .included { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
   .included-k { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
-  .included ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
-  .included li { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-weight: 600; font-size: .9375rem; }
-  .tick { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+  .included ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .included li { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 500; font-size: .9375rem; }
+  .included :global(svg) { color: var(--accent); }
+  .unsure { display: inline-flex; align-items: center; gap: 14px; padding: 10px 10px 10px 20px; border-radius: 999px; background: var(--ink); color: #fff; transition: background .2s; }
+  .unsure:hover { background: var(--ink-hover); }
+  .unsure-q { color: #b9bfcc; font-size: .875rem; }
+  .unsure-a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: .9375rem; }
 
-  @media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) {
-    .svc-grid { grid-template-columns: 1fr; }
-    .included { border-radius: 24px; justify-content: flex-start; }
-    .included ul { justify-content: flex-start; }
-    .unsure { width: 100%; }
+  @media (max-width: 860px) {
+    .svc { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .svc-text { grid-column: 2 / 3; grid-row: 2; }
+    .svc-cta { grid-column: 3; grid-row: 1 / span 2; }
+    .svc-cta-label { display: none; }
+  }
+  @media (max-width: 560px) {
+    .svc { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; }
+    .svc-num { display: none; }
+    .svc-text { grid-column: 1; }
+    .svc-cta { grid-column: 2; }
+    .svc-title { font-size: 1.1875rem; gap: 12px; }
+    .svc-ico { width: 36px; height: 36px; }
+    .unsure { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; padding: 14px; border-radius: 20px; text-align: center; }
+    .unsure-a { justify-content: center; }
   }
 </style>

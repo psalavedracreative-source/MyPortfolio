@@ -145,8 +145,8 @@ Edit `testimonials` in `content/site.json`. Each has the `quote` (word for word)
 The look follows the "Better Strategy. Predictable Growth." brand guidelines:
 
 - **Colors** (`brand/brand.json`): brushed-silver background `#ECEDEF`, white cards, navy text `#1F2738`, royal blue accent `#2864E6`, black `#0B0B0C` for pill buttons and labels. Editing that file restyles the whole site.
-- **Fonts** (self-hosted, no Google requests): **Poppins** for headings, buttons and labels; **DM Serif Display** for the one blue highlighted phrase in a headline (wrap it in `<span class="accent">`); **Inter** for body text.
-- **Signature details**: small uppercase labels with a hand-drawn arrow (`.kicker`), black pill buttons (`.btn-primary`), the paper plane on the hero photo.
+- **Fonts** (self-hosted, no Google requests): **Poppins** for headings, buttons and labels; **DM Serif Display** for the blue highlighted phrase in the page headlines (`h1`) and the closing call to action; **Inter** for body text. In section headlines (`h2`) the `<span class="accent">` phrase is set in the same font, in a quieter grey.
+- **Signature details**: numbered section labels with a hairline (`.eyebrow`, numbered automatically in page order), small labels with a blue square (`.kicker`), black pill buttons (`.btn-primary`), hairline-divided lists instead of card grids, and full-width dark bands (`.dark`) for "Why work with me", the closing call to action and the footer. Sections fade up as they scroll into view (`data-reveal`; off with reduced motion).
 - **Main call to action**: DM "AUDIT" for a free 2-min content audit (`cta_dm` in `content/site.json`); "Book a free call" is the second option.
 - **Hero** (`content/site.json`): `tagline` (the sentence after the first full stop turns blue), `hero_kicker`, `hero_proof` (85K → 195K followers in 90 days), `hero_offer`, and the headshot in `content/about.json` → `hero_photo`.
 
